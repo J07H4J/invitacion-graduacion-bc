@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Invitación - Promoción Benedetto Cotrugli 2026-II</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --blue-navy: #1b2a47;
+      --blue-dark: #121d33;
+      --gold-primary: #d4af37;
+      --gold-light: #f3e5ab;
+      --gold-dark: #aa841e;
+      --paper-cream: #faf7f0;
+      --text-dark: #222222;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: #0b111e;
+      background-image: radial-gradient(circle, #16243d 0%, #070b14 100%);
+      font-family: 'Montserrat', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow-x: hidden;
+      padding: 15px;
+    }
+
+    .wrapper {
+      position: relative;
+      width: 100%;
+      max-width: 520px;
+      perspective: 1500px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    /* ================= SOBRE CERRADO ================= */
+    .envelope-container {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      background: var(--blue-navy);
+      background-image: 
+        radial-gradient(circle at 50% 50%, rgba(35, 55, 92, 0.5) 0%, rgba(18, 29, 51, 0.92) 100%),
+        repeating-linear-gradient(45deg, rgba(255,255,255,0.015) 0px, rgba(255,255,255,0.015) 2px, transparent 2px, transparent 4px);
+      border-radius: 12px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65), inset 0 0 18px rgba(0,0,0,0.5);
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      padding: 32px 20px;
+      cursor: pointer;
+      transition: transform 0.9s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.7s ease;
+      z-index: 10;
+      transform-style: preserve-3d;
+      user-select: none;
+    }
+
+    .envelope-top {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      width: 100%;
+    }
+
+    /* Birrete dorado de la solapa */
+    .cap-diploma-gold {
+      width: 155px;
+      max-width: 55%;
+      height: auto;
+      object-fit: contain;
+      filter: drop-shadow(0 3px 6px rgba(0,0,0,0.45));
+      /* Nota: si tu imagen birrete dorado.jpg tiene fondo blanco puro,
+         puedes usar un PNG transparente para mejor acabado sobre el azul */
+      border-radius: 8px;
+    }
+
+    /* Banda dorada horizontal */
+    .gold-band {
+      width: calc(100% + 40px);
+      height: 26px;
+      background: linear-gradient(90deg, #aa841e 0%, #f3e5ab 28%, #d4af37 50%, #f3e5ab 72%, #aa841e 100%);
+      box-shadow: 0 5px 12px rgba(0, 0, 0, 0.45), inset 0 1px 2px rgba(255,255,255,0.5);
+      margin: 18px -20px;
+    }
+
+    /* Sello UNCP en el sobre */
+    .seal-uncp {
+      width: 145px;
+      height: 145px;
+      object-fit: contain;
+      filter: drop-shadow(0 5px 10px rgba(0,0,0,0.55));
+      transition: transform 0.4s ease;
+    }
+
+    .envelope-container:hover .seal-uncp {
+      transform: scale(1.06);
+    }
+
+    .tap-to-open {
+      color: var(--gold-light);
+      font-family: 'Cinzel', serif;
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-top: 12px;
+      animation: pulse 1.8s infinite ease-in-out;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 0.55; transform: scale(0.98); }
+      50% { opacity: 1; transform: scale(1.02); }
+    }
+
+    /* Estado abierto: oculta el sobre sin recortar la tarjeta */
+    .wrapper.opened .envelope-container {
+      transform: rotateY(-180deg) scale(0.8);
+      opacity: 0;
+      pointer-events: none;
+      position: absolute;
+      visibility: hidden;
+    }
+
+    /* ================= TARJETA INTERIOR ================= */
+    .card-container {
+      width: 100%;
+      background-color: var(--paper-cream);
+      background-image: url('textura papel.jpg');
+      background-size: cover;
+      background-position: center;
+      border-radius: 12px;
+      border: 6px double var(--gold-primary);
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.55);
+      padding: 26px 22px;
+      position: relative;
+      overflow: hidden;
+      display: none;
+      opacity: 0;
+      transform: scale(0.94) translateY(24px);
+      transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.8s ease;
+    }
+
+    .wrapper.opened .card-container {
+      display: block;
+      opacity: 1;
+      transform: scale(1) translateY(0);
+    }
+
+    /* Adornos con tus imágenes */
+    .corner-gold {
+      position: absolute;
+      bottom: 6px;
+      left: 6px;
+      width: 115px;
+      opacity: 0.65;
+      mix-blend-mode: multiply;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .branch-gold {
+      position: absolute;
+      left: -18px;
+      top: 120px;
+      width: 105px;
+      opacity: 0.45;
+      mix-blend-mode: multiply;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .card-content {
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Encabezado */
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .header-logo-uncp {
+      width: 58px;
+      height: 58px;
+      object-fit: contain;
+    }
+
+    .header-logo-promo {
+      width: 66px;
+      height: 66px;
+      object-fit: contain;
+      border-radius: 50%;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.25);
+    }
+
+    .header-title-script {
+      font-family: 'Great Vibes', cursive;
+      font-size: 36px;
+      color: var(--gold-dark);
+      text-align: center;
+      flex-grow: 1;
+      text-shadow: 0 1px 1px rgba(0,0,0,0.08);
+    }
+
+    .sr-field {
+      border-bottom: 1px dotted #777;
+      font-size: 13px;
+      color: #333;
+      margin: 10px 0 14px 0;
+      font-style: italic;
+      padding-bottom: 3px;
+    }
+
+    /* Cuerpo */
+    .card-body {
+      text-align: center;
+      color: var(--text-dark);
+    }
+
+    .intro-text {
+      font-family: 'Playfair Display', serif;
+      font-size: 13.5px;
+      line-height: 1.5;
+      margin-bottom: 4px;
+    }
+
+    .promo-name {
+      font-family: 'Cinzel', serif;
+      font-weight: 700;
+      font-size: 16.5px;
+      color: #1a273d;
+      letter-spacing: 0.5px;
+      margin: 4px 0;
+    }
+
+    .faculty-name {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 500;
+      font-size: 11.5px;
+      color: #333;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      margin-bottom: 10px;
+    }
+
+    .invitation-phrase {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 13px;
+      color: #444;
+      margin-bottom: 10px;
+    }
+
+    .event-main-title {
+      font-family: 'Great Vibes', cursive;
+      font-size: 38px;
+      color: #aa841e;
+      line-height: 1.15;
+      margin: 10px 0 14px 0;
+    }
+
+    .event-dates-summary {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #1a273d;
+      border-top: 1px solid rgba(212, 175, 55, 0.45);
+      border-bottom: 1px solid rgba(212, 175, 55, 0.45);
+      padding: 7px 4px;
+      margin: 12px 0;
+    }
+
+    /* Secciones de Eventos */
+    .event-box {
+      background: rgba(255, 255, 255, 0.65);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      border-radius: 8px;
+      padding: 12px 10px;
+      margin-bottom: 10px;
+      text-align: center;
+    }
+
+    .event-title {
+      font-family: 'Cinzel', serif;
+      font-weight: 700;
+      font-size: 12.5px;
+      color: #1a273d;
+      letter-spacing: 0.8px;
+      margin-bottom: 4px;
+    }
+
+    .event-time {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 13px;
+      font-weight: 600;
+      color: #8a6410;
+      margin-bottom: 4px;
+    }
+
+    .event-place {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 600;
+      font-size: 12px;
+      color: #111;
+    }
+
+    .event-address, .event-ref {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 10.5px;
+      color: #444;
+      margin-top: 2px;
+    }
+
+    .ornament-divider {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: 10px 0;
+      color: var(--gold-dark);
+      font-size: 14px;
+    }
+
+    .ornament-divider span {
+      width: 45px;
+      height: 1px;
+      background: var(--gold-primary);
+      margin: 0 10px;
+    }
+
+    /* Sección Integrantes */
+    .integrantes-section {
+      background: rgba(255, 255, 255, 0.68);
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      border-radius: 8px;
+      padding: 14px 10px;
+      margin-top: 14px;
+    }
+
+    .integrantes-title-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .birrete-acuarela {
+      width: 46px;
+      height: auto;
+      mix-blend-mode: multiply;
+    }
+
+    .integrantes-title {
+      font-family: 'Great Vibes', cursive;
+      font-size: 28px;
+      color: #aa841e;
+    }
+
+    .integrantes-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px 12px;
+      text-align: left;
+      font-size: 9.5px;
+      line-height: 1.45;
+      color: #222;
+    }
+
+    .integrantes-grid p {
+      white-space: normal;
+    }
+
+    /* Decano */
+    .decano-box {
+      margin-top: 14px;
+      border-top: 1px dashed rgba(212, 175, 55, 0.45);
+      padding-top: 10px;
+    }
+
+    .decano-title {
+      font-family: 'Cinzel', serif;
+      font-size: 10px;
+      letter-spacing: 0.8px;
+      color: #aa841e;
+      font-weight: 700;
+    }
+
+    .decano-name {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: 13px;
+      color: #1a273d;
+      margin-top: 3px;
+    }
+
+    /* Código de Vestimenta con tu imagen terno icono.jpg */
+    .dress-code {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      margin: 14px 0 8px 0;
+    }
+
+    .dress-icon-img {
+      width: 115px;
+      height: auto;
+      mix-blend-mode: multiply;
+    }
+
+    .dress-labels {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      font-size: 11px;
+      font-weight: 600;
+      color: #222;
+    }
+
+    .footer-thanks {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 11.5px;
+      color: #444;
+      margin-top: 12px;
+    }
+
+    /* Botón WhatsApp */
+    .rsvp-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background-color: #25d366;
+      color: white;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 12.5px;
+      padding: 10px 20px;
+      border-radius: 30px;
+      margin-top: 16px;
+      box-shadow: 0 4px 10px rgba(37, 211, 102, 0.35);
+      transition: transform 0.2s, background-color 0.2s;
+    }
+
+    .rsvp-btn:hover {
+      background-color: #20ba5a;
+      transform: scale(1.03);
+    }
+
+    @media (max-width: 480px) {
+      .card-container {
+        padding: 18px 14px;
+      }
+      .header-logo-uncp {
+        width: 48px;
+        height: 48px;
+      }
+      .header-logo-promo {
+        width: 54px;
+        height: 54px;
+      }
+      .header-title-script {
+        font-size: 30px;
+      }
+      .event-main-title {
+        font-size: 32px;
+      }
+      .integrantes-grid {
+        font-size: 8.6px;
+        gap: 4px 8px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="wrapper" id="wrapper">
+    
+    <!-- SOBRE CERRADO -->
+    <div class="envelope-container" id="envelope">
+      <div class="envelope-top">
+        <img src="birrete dorado.jpg" alt="Birrete Dorado" class="cap-diploma-gold">
+      </div>
+
+      <div class="gold-band"></div>
+
+      <img src="escudo uncp.png" alt="Escudo UNCP Dorado" class="seal-uncp">
+
+      <div class="tap-to-open">Toca para abrir la invitación</div>
+    </div>
+
+    <!-- TARJETA INTERIOR -->
+    <div class="card-container" id="card">
+      <img src="ramas doradas.jpg" alt="" class="branch-gold">
+      <img src="esquinas doradas.jpg" alt="" class="corner-gold">
+
+      <div class="card-content">
+        <div class="card-header">
+          <img src="escudo uncp.png" alt="Escudo UNCP" class="header-logo-uncp">
+          <div class="header-title-script">Invitación</div>
+          <img src="promo logo.jpg" alt="Logo Promoción BC 2026-II" class="header-logo-promo">
+        </div>
+
+        <div class="sr-field">Sr(a): ..........................................................................................</div>
+
+        <div class="card-body">
+          <p class="intro-text">Los Integrantes de la Promoción</p>
+          <h2 class="promo-name">"BENEDETTO COTRUGLI 2026 - II"</h2>
+          <p class="faculty-name">de la Facultad de Contabilidad de la UNCP</p>
+          <p class="invitation-phrase">Tienen el agrado de invitar a usted y familia a la:</p>
+
+          <h1 class="event-main-title">Ceremonia de Graduación<br>y Fiesta de Gala</h1>
+
+          <div class="event-dates-summary">
+            A realizarse los días Jueves 14 y Sábado 16 de Enero de 2027
+          </div>
+
+          <div class="event-box">
+            <h3 class="event-title">Ceremonia de Graduación:</h3>
+            <p class="event-time">Jueves 14 Enero a horas: 11:00 a.m.</p>
+            <p class="event-place">Auditorio PACE de la UNCP</p>
+            <p class="event-address">Av. Mariscal Castilla Nº 3909 - 4089</p>
+            <p class="event-ref">Ciudad Universitaria, El Tambo - Hyo.</p>
+          </div>
+
+          <div class="ornament-divider">
+            <span></span>⚜<span></span>
+          </div>
+
+          <div class="event-box">
+            <h3 class="event-title">Fiesta de Graduación:</h3>
+            <p class="event-time">Sábado 16 a horas: 11:00 a.m.</p>
+            <p class="event-place">Salón de Recepciones "ESTELAR"</p>
+            <p class="event-address">Jr. Lima Nº 2263 - Huancayo</p>
+            <p class="event-ref">Ref. Cerca del Parque del Periodismo</p>
+          </div>
+
+          <div class="integrantes-section">
+            <div class="integrantes-title-container">
+              <img src="birrete acuarela.jpg" alt="Birrete" class="birrete-acuarela">
+              <h3 class="integrantes-title">Integrantes 2026</h3>
+            </div>
+            
+            <div class="integrantes-grid">
+              <div>
+                <p>Aranda Huaire, Maylein Jhimena</p>
+                <p>Astucuri Crispin, Betzy Dalila</p>
+                <p>Astucuri Egoavil, Christian Antonio</p>
+                <p>Benites Juño, Judith</p>
+                <p>Cardenas Ureta Karem Danitsa</p>
+                <p>Capcha Palacios, Karol Milagros</p>
+                <p>Carhuancho Chachi, Jeanpierre Angel</p>
+                <p>Jumpa Huarcaya, Anderson Cristian</p>
+                <p>Mendoza Bujaico, Andrea Nikol</p>
+                <p>Osorio Machuca, Shirley Nicole</p>
+                <p>Perez Echevarria, Jose Manuel</p>
+                <p>Quispe Veliz, Jerson Antony George</p>
+              </div>
+              <div>
+                <p>Ramirez Payano, Surima Milcha</p>
+                <p>Reyna Pomasunco, Andrea Lucy</p>
+                <p>Rivera Marmanillo, Ivan Arturo</p>
+                <p>Roque Cardenas, Jessica</p>
+                <p>Rosales Chuquimantari, Irma Luz</p>
+                <p>Ruiz De La Cruz, Paola Maria</p>
+                <p>Solano Gamara, Jhosbel</p>
+                <p>Tito Chavez, Keysi Yasmin</p>
+                <p>Vega Inga, Antony Keyber</p>
+                <p>Vega Mucha, Giovanni Joel</p>
+                <p>Vilchez Roca, Jhojein Julio</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="decano-box">
+            <div class="decano-title">DECANO FACULTAD DE CONTABILIDAD:</div>
+            <div class="decano-name">Dr. Juan Javier León García</div>
+          </div>
+
+          <div class="dress-code">
+            <img src="terno icono.jpg" alt="Código de vestimenta" class="dress-icon-img">
+            <div class="dress-labels">
+              <span>Caballeros: Terno</span>
+              <span>Damas: Gala</span>
+            </div>
+          </div>
+
+          <p class="footer-thanks">Agradecemos por anticipado su gentil asistencia</p>
+
+          <a href="https://wa.me/51954439577?text=Hola%2C%20confirmo%20mi%20asistencia%20a%20la%20Ceremonia%20y%20Fiesta%20de%20Graduaci%C3%B3n%20de%20la%20Promoci%C3%B3n%20Benedetto%20Cotrugli%202026-II." target="_blank" class="rsvp-btn">
+            Confirmar Asistencia por WhatsApp
+          </a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    const envelope = document.getElementById('envelope');
+    const wrapper = document.getElementById('wrapper');
+
+    envelope.addEventListener('click', () => {
+      wrapper.classList.add('opened');
+    });
+  </script>
+</body>
+</html>
