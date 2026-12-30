@@ -46,7 +46,89 @@
       align-items: center;
     }
 
-    /* ================= SOBRE CERRADO ================= */
+    /* ================= PANTALLA 1: PORTADA CON FOTO ================= */
+    .cover-container {
+      width: 100%;
+      background: var(--blue-navy);
+      background-image: 
+        radial-gradient(circle at 50% 40%, rgba(42, 65, 108, 0.55) 0%, rgba(14, 22, 38, 0.96) 100%);
+      border-radius: 14px;
+      border: 2px solid rgba(212, 175, 55, 0.45);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.65);
+      padding: 24px 18px 26px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      transition: opacity 0.6s ease, transform 0.6s ease;
+      z-index: 20;
+    }
+
+    .cover-subtitle {
+      font-family: 'Cinzel', serif;
+      font-size: 11px;
+      letter-spacing: 2px;
+      color: var(--gold-light);
+      text-transform: uppercase;
+    }
+
+    .cover-title {
+      font-family: 'Great Vibes', cursive;
+      font-size: 36px;
+      color: var(--gold-primary);
+      line-height: 1.1;
+      text-shadow: 0 2px 6px rgba(0,0,0,0.45);
+    }
+
+    .cover-photo-frame {
+      width: 100%;
+      border-radius: 10px;
+      padding: 5px;
+      background: linear-gradient(135deg, #aa841e, #f3e5ab, #d4af37, #aa841e);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.5);
+    }
+
+    .cover-photo-frame img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 7px;
+      object-fit: cover;
+    }
+
+    .cover-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: linear-gradient(135deg, #aa841e 0%, #f3e5ab 50%, #d4af37 100%);
+      color: #121d33;
+      font-family: 'Cinzel', serif;
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 12px 26px;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(212, 175, 55, 0.35);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      margin-top: 4px;
+    }
+
+    .cover-btn:hover {
+      transform: scale(1.04);
+      box-shadow: 0 8px 20px rgba(212, 175, 55, 0.5);
+    }
+
+    .wrapper.show-envelope .cover-container,
+    .wrapper.opened .cover-container {
+      display: none;
+    }
+
+    /* ================= PANTALLA 2: SOBRE CERRADO ================= */
     .envelope-container {
       position: relative;
       width: 100%;
@@ -58,7 +140,7 @@
       border-radius: 12px;
       box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65), inset 0 0 18px rgba(0,0,0,0.5);
       border: 1px solid rgba(212, 175, 55, 0.3);
-      display: flex;
+      display: none;
       flex-direction: column;
       justify-content: space-between;
       align-items: center;
@@ -68,6 +150,16 @@
       z-index: 10;
       transform-style: preserve-3d;
       user-select: none;
+    }
+
+    .wrapper.show-envelope .envelope-container {
+      display: flex;
+      animation: fadeIn 0.7s ease forwards;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.95); }
+      to { opacity: 1; transform: scale(1); }
     }
 
     .envelope-top {
@@ -123,14 +215,10 @@
     }
 
     .wrapper.opened .envelope-container {
-      transform: rotateY(-180deg) scale(0.8);
-      opacity: 0;
-      pointer-events: none;
-      position: absolute;
-      visibility: hidden;
+      display: none;
     }
 
-    /* ================= TARJETA INTERIOR ================= */
+    /* ================= PANTALLA 3: TARJETA INTERIOR ================= */
     .card-container {
       width: 100%;
       background-color: var(--paper-cream);
@@ -321,7 +409,6 @@
       margin-top: 2px;
     }
 
-    /* Botón de Ubicación (Google Maps) */
     .map-btn {
       display: inline-flex;
       align-items: center;
@@ -459,7 +546,35 @@
       margin-bottom: 4px;
     }
 
+    /* Botón flotante de música */
+    .music-toggle {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #1b2a47, #2a3f66);
+      border: 1.5px solid var(--gold-primary);
+      color: var(--gold-light);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.45);
+      z-index: 100;
+      transition: transform 0.2s ease;
+    }
+
+    .music-toggle:hover {
+      transform: scale(1.08);
+    }
+
     @media (max-width: 480px) {
+      .cover-title {
+        font-size: 32px;
+      }
       .card-container {
         padding: 18px 14px;
       }
@@ -486,9 +601,26 @@
 </head>
 <body>
 
+  <!-- Audio de fondo (asegúrate de subir musica.mp3 a tu repositorio) -->
+  <audio id="bgMusic" loop preload="auto">
+    <source src="musica.mp3" type="audio/mpeg">
+  </audio>
+
   <div class="wrapper" id="wrapper">
+
+    <!-- PANTALLA 1: PORTADA CON FOTO GRUPAL -->
+    <div class="cover-container" id="cover">
+      <div class="cover-subtitle">Facultad de Contabilidad · UNCP</div>
+      <div class="cover-title">Benedetto Cotrugli 2026-II</div>
+      <div class="cover-photo-frame">
+        <img src="foto integrantes.jpeg" alt="Promoción Benedetto Cotrugli 2026-II">
+      </div>
+      <button type="button" class="cover-btn" id="startBtn">
+        Ver invitación
+      </button>
+    </div>
     
-    <!-- SOBRE CERRADO -->
+    <!-- PANTALLA 2: SOBRE CERRADO -->
     <div class="envelope-container" id="envelope">
       <div class="envelope-top">
         <img src="birrete dorado.jpg" alt="Birrete Dorado" class="cap-diploma-gold">
@@ -501,7 +633,7 @@
       <div class="tap-to-open">Toca para abrir la invitación</div>
     </div>
 
-    <!-- TARJETA INTERIOR -->
+    <!-- PANTALLA 3: TARJETA INTERIOR -->
     <div class="card-container" id="card">
       <img src="ramas doradas.jpg" alt="" class="branch-gold">
       <img src="esquinas doradas.jpg" alt="" class="corner-gold">
@@ -611,12 +743,49 @@
 
   </div>
 
+  <!-- Botón flotante para pausar / reanudar música -->
+  <button type="button" class="music-toggle" id="musicToggle" aria-label="Controlar música">
+    🔊
+  </button>
+
   <script>
-    const envelope = document.getElementById('envelope');
     const wrapper = document.getElementById('wrapper');
+    const startBtn = document.getElementById('startBtn');
+    const envelope = document.getElementById('envelope');
+    const bgMusic = document.getElementById('bgMusic');
+    const musicToggle = document.getElementById('musicToggle');
+
+    function playMusic() {
+      bgMusic.play().then(() => {
+        musicToggle.style.display = 'flex';
+        musicToggle.textContent = '🔊';
+      }).catch(() => {
+        musicToggle.style.display = 'flex';
+        musicToggle.textContent = '🔇';
+      });
+    }
+
+    startBtn.addEventListener('click', () => {
+      wrapper.classList.add('show-envelope');
+      playMusic();
+    });
 
     envelope.addEventListener('click', () => {
+      wrapper.classList.remove('show-envelope');
       wrapper.classList.add('opened');
+      if (bgMusic.paused) {
+        playMusic();
+      }
+    });
+
+    musicToggle.addEventListener('click', () => {
+      if (bgMusic.paused) {
+        bgMusic.play();
+        musicToggle.textContent = '🔊';
+      } else {
+        bgMusic.pause();
+        musicToggle.textContent = '🔇';
+      }
     });
   </script>
 </body>
